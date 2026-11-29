@@ -699,7 +699,7 @@
         ecran.cle === 'SOUTIEN' ? null : (ecran.cle === 'BFI' ? carteBFI(scores) : carteEchelle(ecran.cle, scores)),
         soutien ? blocSoutien() : null,
         ecran.cle === 'SOUTIEN' ? null : h('p', { class: 'avertissement-medical petit', text: F.avertissement }),
-        h('div', { class: 'nav' }, [precedent, bouton(dernier ? T.navigation.envoyer : T.resultats.continuer, 'btn-principal', avancer, { id: 'btn-suivant' })])
+        h('div', { class: 'nav' }, [precedent, bouton(dernier ? (CFG.ENDPOINT_URL && T.navigation.voir_resultats || T.navigation.envoyer) : T.resultats.continuer, 'btn-principal', avancer, { id: 'btn-suivant' })])
       ];
     } else {
       var visiblesQ = ecran.elements.filter(function (el) { return eff.visibles.has(el); });
@@ -723,7 +723,7 @@
         h('p', { class: 'resume-erreurs', id: 'resume-erreurs', role: 'alert', hidden: true, text: T.erreurs.resume }),
         h('div', { class: 'nav' }, [
           precedent,
-          bouton(dernier ? (SAISIE ? T.saisie.enregistrer : T.navigation.envoyer) : T.navigation.suivant, 'btn-principal', avancer, { id: 'btn-suivant' })
+          bouton(dernier ? (SAISIE ? T.saisie.enregistrer : CFG.ENDPOINT_URL ? T.navigation.voir_resultats || T.navigation.envoyer : T.navigation.envoyer) : T.navigation.suivant, 'btn-principal', avancer, { id: 'btn-suivant' })
         ])
       ];
     }
@@ -742,6 +742,7 @@
     if (ecran.type !== 'q' || ecran.quiz === undefined) document.body.classList.remove('mode-quiz');
     if (window.Sons) window.Sons.ambiance(null);   // la musique s'arrête dès qu'on commence à répondre
     if (window.Sons) window.Sons.sensible(!!ecran.partie && ['3E', '3F', '3G'].indexOf(ecran.partie.id) >= 0 || ecran.cle === 'SOUTIEN');
+    if (!SAISIE && ecran.type === 'resultat' && !etat.envoye && etat.etape === 'questionnaire' && plusDeQuestions(etat.i)) envoiAuto();
     if (window.Compagnon) { window.Compagnon.sensible(estSensible(ecran)); window.Compagnon.page(ecran.type === 'resultat' ? 'resultat' : ecran.type === 'station' ? 'cache' : 'question'); }
     if (conserverDefilement) {
       window.scrollTo(0, y);
@@ -774,6 +775,7 @@
     var suivant = ecranSuivant(etat.i, 1);
     if (suivant < 0) { envoyer(); return; }
     etat.i = suivant;
+    if (!SAISIE && plusDeQuestions(suivant)) envoiAuto();   // toutes les questions sont faites : les réponses partent tout de suite
     var gagnes = SAISIE ? [] : nouveauxAutocollants();
     sauver();
     var e2 = ECRANS[suivant];
@@ -1378,6 +1380,20 @@
       return new Promise(function (ok) { setTimeout(ok, 1500 * essai); }).then(function () { return poster(ligne, essai + 1); });
     });
   }
+  /* plus aucune page de questions après l'écran i (il ne reste que des résultats) */
+  function plusDeQuestions(i) {
+    for (var k = i; k >= 0; k = ecranSuivant(k, 1)) if (ECRANS[k].type === 'q') return false;
+    return true;
+  }
+  /* Envoi automatique, sans attendre le bouton final : l'étudiant peut fermer la page après les résultats,
+     ses réponses sont déjà enregistrées. Le même identifiant est réutilisé : le script ignore les doublons. */
+  var envoiAutoPromesse = null;
+  function envoiAuto() {
+    if (!CFG.ENDPOINT_URL || etat.envoye || envoiAutoPromesse) return;
+    var paquet = construireLigne();
+    envoiAutoPromesse = poster(paquet.ligne, 1).then(function () { etat.envoye = true; sauver(); })
+      .catch(function () { envoiAutoPromesse = null; });   // échec (réseau) : on réessaiera au bouton final ou au prochain écran
+  }
   var envoiEnCours = false;
   function envoyer() {
     if (envoiEnCours) return;
@@ -1390,7 +1406,10 @@
       h('h1', { class: 'titre-degrade', text: T.envoi.titre }),
       h('p', { text: T.envoi.texte })
     ])]);
-    var envoi = CFG.ENDPOINT_URL ? poster(paquet.ligne, 1) : new Promise(function (ok) { setTimeout(ok, 500); });
+    var envoi = !CFG.ENDPOINT_URL ? new Promise(function (ok) { setTimeout(ok, 500); })
+      : etat.envoye ? Promise.resolve()   // déjà envoyé automatiquement
+      : envoiAutoPromesse ? envoiAutoPromesse.then(function () { if (!etat.envoye) return poster(paquet.ligne, 1); })
+      : poster(paquet.ligne, 1);
     envoi.then(function () {
       envoiEnCours = false;
       effacer(localStorage, CLE);
