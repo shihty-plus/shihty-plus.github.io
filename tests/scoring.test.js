@@ -201,12 +201,12 @@ test('filtres : une question non affichée reste vide, même si une ancienne ré
   assert.equal(Schema.effectives(Q, Object.assign({ JA_joue: 1 }, remplir('OGDQ', 11, 2), { OGDQ_04: 3, OGDQ_duree: 3 })).rep.OGDQ_duree, 3);
 });
 
-test('choix multiples : une colonne 0/1 par option ; réseaux « plus » / « moins » parmi les cochés', () => {
+test('choix multiples : une colonne 0/1 par option ; réseaux « plus » / « moins » indépendants des cochés', () => {
   const eff = Schema.effectives(Q, { RS_utilise_whatsapp: 1, RS_utilise_tiktok: 1, RS_plus: 4, RS_moins: 2 }).rep;
   assert.equal(eff.RS_utilise_whatsapp, 1); assert.equal(eff.RS_utilise_facebook, 0); assert.equal(eff.RS_utilise_x, 0);
   assert.equal(eff.RS_plus, 4);
-  assert.equal(eff.RS_moins, undefined);     // Facebook n'est pas coché
-  assert.equal(Schema.effectives(Q, { RS_utilise_whatsapp: 1, RS_plus: 1, RS_moins: 1 }).rep.RS_moins, undefined); // un seul réseau
+  assert.equal(eff.RS_moins, 2);             // Facebook non coché : la réponse « moins » est gardée (questions indépendantes)
+  assert.equal(Schema.effectives(Q, { RS_utilise_whatsapp: 1, RS_plus: 3, RS_moins: 1 }).rep.RS_plus, 3); // un seul réseau coché
   const jv = Schema.effectives(Q, { JV_essaye: 1, JV_actuel: 1, JV_type_action: 1 }).rep;
   assert.equal(jv.JV_type_action, 1); assert.equal(jv.JV_type_fiction, 0);
   assert.equal(Schema.effectives(Q, { JV_essaye: 0 }).rep.JV_type_action, undefined);

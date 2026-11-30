@@ -393,7 +393,6 @@
       var cb = h('input', { type: 'checkbox', id: 'c_' + r.var, checked: coche(r), 'aria-label': el.colonne_utilise + ' ' + r.t });
       cb.addEventListener('change', function () {
         definir(r.var, cb.checked ? 1 : 0);
-        if (!cb.checked) [el.var_plus, el.var_moins].forEach(function (v) { if (Number(etat.reponses[v]) === r.c) definir(v, ''); });
         rendreQuestionnaire(true);
       });
       function radio(v, libelle, desactive) {
@@ -401,12 +400,11 @@
         rd.addEventListener('change', function () { definir(v, r.c); retirerErreur(rd.closest('.question')); });
         return rd;
       }
-      var nbCoches = el.reseaux.filter(coche).length;
       return h('tr', null, [
         h('th', { scope: 'row' }, [h('label', { for: 'c_' + r.var }, [r.e ? h('span', { class: 'reseau-emoji', 'aria-hidden': 'true', text: r.e }) : null, r.t])]),
         h('td', null, [cb]),
-        h('td', null, [radio(el.var_plus, el.colonne_plus, !coche(r))]),
-        h('td', null, [radio(el.var_moins, el.colonne_moins, !coche(r) || nbCoches < 2)])
+        h('td', null, [radio(el.var_plus, el.colonne_plus, false)]),
+        h('td', null, [radio(el.var_moins, el.colonne_moins, false)])
       ]);
     });
     return h('div', { class: 'question question-reseaux', 'data-reseaux': '1' }, [
@@ -538,8 +536,7 @@
         var coches = el.reseaux.filter(function (r) { return Number(rep[r.var]) === 1; });
         if (!coches.length) manque(noeud, T.erreurs.au_moins_un);
         else if (vide(rep[el.var_plus])) manque(noeud, T.erreurs.reseaux_plus);
-        else if (coches.length >= 2 && vide(rep[el.var_moins])) manque(noeud, T.erreurs.reseaux_moins);
-        else if (coches.length >= 2 && Number(rep[el.var_moins]) === Number(rep[el.var_plus])) erreurs.push({ noeud: noeud, message: T.erreurs.reseaux_moins, bloquant: true });
+        else if (vide(rep[el.var_moins])) manque(noeud, T.erreurs.reseaux_moins);
       }
     });
     return erreurs;

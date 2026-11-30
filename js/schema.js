@@ -67,15 +67,8 @@
         // Cases à cocher affichées : non cochée = 0
         if (el.type === 'multiple') vars.forEach(function (v) { if (vide(rep[v])) rep[v] = 0; });
         if (el.type === 'reseaux') {
-          var coches = el.reseaux.filter(function (r) {
-            if (vide(rep[r.var])) rep[r.var] = 0;
-            return Number(rep[r.var]) === 1;
-          }).map(function (r) { return r.c; });
-          // « plus » et « moins » doivent rester parmi les réseaux cochés
-          [el.var_plus, el.var_moins].forEach(function (v) {
-            if (!vide(rep[v]) && coches.indexOf(Number(rep[v])) < 0) delete rep[v];
-          });
-          if (coches.length < 2) delete rep[el.var_moins];
+          // non cochée = 0 ; « plus » et « moins » sont des questions indépendantes de la colonne « أستخدمها حاليا »
+          el.reseaux.forEach(function (r) { if (vide(rep[r.var])) rep[r.var] = 0; });
         }
       } else if ('valeur_si_masque' in el && el.si.var && !vide(rep[el.si.var])) {
         // valeur automatique seulement si la question filtre a bien reçu une réponse
@@ -114,7 +107,7 @@
         });
         var liste = el.reseaux.map(function (r) { return { c: r.c, t: r.t }; });
         out.push({ code: el.var_plus, texte: el.colonne_plus, type: 'choix', valeurs: liste, partie: partie, condition: '' });
-        out.push({ code: el.var_moins, texte: el.colonne_moins, type: 'choix', valeurs: liste, partie: partie, condition: 'au moins 2 réseaux cochés' });
+        out.push({ code: el.var_moins, texte: el.colonne_moins, type: 'choix', valeurs: liste, partie: partie, condition: '' });
       }
     });
     return out;
