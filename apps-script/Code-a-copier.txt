@@ -16,6 +16,7 @@ var FEUILLE_DICTIONNAIRE = 'Dictionnaire';
 var FEUILLE_FORMS = 'Réponses (format Google Forms)';
 var TAILLE_MAX = 60000;       // taille maximale d'un envoi (caractères)
 var TEXTE_MAX = 200;          // longueur maximale d'une réponse en texte libre
+var EMAIL_NOTIF = true;       // e-mail au propriétaire du classeur à chaque nouvelle participation (mettre false pour arrêter)
 
 var COLONNES = ["id_participation","horodatage","duree_minutes","mode","consentement","num_formulaire","SD_sexe","SD_age","SD_etat_civil","SD_milieu","SD_hebergement","SD_type_famille","SD_type_residence","SF_parents","SF_deces","SF_mere_prof","SF_pere_prof","SF_pere_educ","SF_mere_educ","SE_niveau_eco","SE_region","SE_niveau_etudes","SE_type_univ","SE_universite","SE_universite_autre","SE_specialite","SE_perf","SE_mention","SE_redoublement","SE_absenteisme","SR_temps_libre","SR_rel_famille","SR_rel_amis","BFI_01","BFI_02","BFI_03","BFI_04","BFI_05","BFI_06","BFI_07","BFI_08","BFI_09","BFI_10","BFI_11","BFI_12","BFI_13","BFI_14","BFI_15","BFI_16","BFI_17","BFI_18","BFI_19","BFI_20","BFI_21","BFI_22","BFI_23","BFI_24","BFI_25","BFI_26","BFI_27","BFI_28","BFI_29","BFI_30","MSPSS_01","MSPSS_02","MSPSS_03","MSPSS_04","MSPSS_05","MSPSS_06","MSPSS_07","MSPSS_08","MSPSS_09","MSPSS_10","MSPSS_11","MSPSS_12","IN_age_internet","IN_tel_reveil","IN_delai_tel","IN_temps_semaine","IN_temps_weekend","IN_usage","IN_famille","RS_age","RS_utilise_whatsapp","RS_utilise_facebook","RS_utilise_instagram","RS_utilise_tiktok","RS_utilise_snapchat","RS_utilise_youtube","RS_utilise_x","RS_plus","RS_moins","RS_temps_jour","SMAS_01","SMAS_02","SMAS_03","SMAS_04","SMAS_05","SMAS_06","SMAS_07","SMAS_08","SMAS_09","SMAS_10","SMAS_11","SMAS_12","SMAS_13","SMAS_14","JV_essaye","JV_actuel","JV_age","JV_freq","JV_temps","JV_type_fiction","JV_type_strategie","JV_type_simulation","JV_type_action","JV_type_traditionnel","POGQ_01","POGQ_02","POGQ_03","POGQ_04","POGQ_05","POGQ_06","POGQ_07","POGQ_08","POGQ_09","POGQ_10","POGQ_11","POGQ_12","POGQ_13","POGQ_14","POGQ_15","POGQ_16","POGQ_17","POGQ_18","JA_joue","JA_age","JA_freq","JA_temps","JA_type","OGDQ_01","OGDQ_02","OGDQ_03","OGDQ_04","OGDQ_05","OGDQ_06","OGDQ_07","OGDQ_08","OGDQ_09","OGDQ_10","OGDQ_11","OGDQ_duree","PO_deja","PO_age_decouverte","PO_6mois","PO_evolution","PPCS_01","PPCS_02","PPCS_03","PPCS_04","PPCS_05","PPCS_06","PPCS_07","PPCS_08","PPCS_09","PPCS_10","PPCS_11","PPCS_12","PPCS_13","PPCS_14","PPCS_15","PPCS_16","PPCS_17","PPCS_18","PO_mois","PO_freq_mois","PO_7jours","CG_utilise","CG_heures","CG_freq","CG_plus","CGPT_01","CGPT_02","CGPT_03","CGPT_04","CGPT_05","CGPT_06","CGPT_07","CGPT_08","CGPT_09","CGPT_10","CGPT_11","AP_semaine_passee","AP_semaine_type","DEQ_01","DEQ_02","DEQ_03","DEQ_04","DEQ_05","ISI_01","ISI_02","ISI_03","ISI_04","ISI_05","ISI_06","ISI_07","PSS_01","PSS_02","PSS_03","PSS_04","PSS_05","PSS_06","PSS_07","PSS_08","PSS_09","PSS_10","PHQ_01","PHQ_02","PHQ_03","PHQ_04","PHQ_05","PHQ_06","PHQ_07","PHQ_08","PHQ_09","PHQ_difficulte","GAD_01","GAD_02","GAD_03","GAD_04","GAD_05","GAD_06","GAD_07","GAD_difficulte","MINI_01","MINI_02","MINI_03","MINI_04","MINI_05","MINI_06","MHC_01","MHC_02","MHC_03","MHC_04","MHC_05","MHC_06","MHC_07","MHC_08","MHC_09","MHC_10","MHC_11","MHC_12","MHC_13","MHC_14","SCORE_BFI_E","SCORE_BFI_A","SCORE_BFI_C","SCORE_BFI_N","SCORE_BFI_O","SOMME_BFI_E","SOMME_BFI_A","SOMME_BFI_C","SOMME_BFI_N","SOMME_BFI_O","SCORE_BFI_SOC","SCORE_BFI_ASS","SCORE_BFI_ENE","SCORE_BFI_COM","SCORE_BFI_RES","SCORE_BFI_CONF","SCORE_BFI_ORG","SCORE_BFI_PROD","SCORE_BFI_RESP","SCORE_BFI_ANX","SCORE_BFI_DEP","SCORE_BFI_VOL","SCORE_BFI_EST","SCORE_BFI_INT","SCORE_BFI_CRE","SCORE_BFI_MOYEN","NIVEAU_BFI_E","NIVEAU_BFI_A","NIVEAU_BFI_C","NIVEAU_BFI_N","NIVEAU_BFI_O","SCORE_MSPSS_TOTAL","SCORE_MSPSS_FAM","SCORE_MSPSS_AMIS","SCORE_MSPSS_SO","NIVEAU_MSPSS","SCORE_SMAS","NIVEAU_SMAS","SCORE_POGQ","NIVEAU_POGQ","SCORE_OGDQ","NIVEAU_OGDQ","SCORE_PPCS18","SCORE_PPCS_SAIL","SCORE_PPCS_HUM","SCORE_PPCS_CONF","SCORE_PPCS_TOL","SCORE_PPCS_RECH","SCORE_PPCS_SEVR","NIVEAU_PPCS18","SCORE_CGPT","NIVEAU_CGPT","SCORE_AP","NIVEAU_AP","SCORE_DEQ5","NIVEAU_DEQ5","SCORE_ISI","NIVEAU_ISI","SCORE_PSS","NIVEAU_PSS","SCORE_PHQ9","NIVEAU_PHQ9","SCORE_GAD7","NIVEAU_GAD7","NIVEAU_MINI","SCORE_MHC","SCORE_MHC_EMO","SCORE_MHC_SOC","SCORE_MHC_PSY","NIVEAU_MHC"];
 var NUMERIQUES = ["SD_sexe","SD_age","SD_etat_civil","SD_milieu","SD_hebergement","SD_type_famille","SD_type_residence","SF_parents","SF_deces","SF_mere_prof","SF_pere_prof","SF_pere_educ","SF_mere_educ","SE_niveau_eco","SE_region","SE_niveau_etudes","SE_type_univ","SE_universite","SE_specialite","SE_perf","SE_mention","SE_redoublement","SE_absenteisme","SR_temps_libre","SR_rel_famille","SR_rel_amis","BFI_01","BFI_02","BFI_03","BFI_04","BFI_05","BFI_06","BFI_07","BFI_08","BFI_09","BFI_10","BFI_11","BFI_12","BFI_13","BFI_14","BFI_15","BFI_16","BFI_17","BFI_18","BFI_19","BFI_20","BFI_21","BFI_22","BFI_23","BFI_24","BFI_25","BFI_26","BFI_27","BFI_28","BFI_29","BFI_30","MSPSS_01","MSPSS_02","MSPSS_03","MSPSS_04","MSPSS_05","MSPSS_06","MSPSS_07","MSPSS_08","MSPSS_09","MSPSS_10","MSPSS_11","MSPSS_12","IN_age_internet","IN_tel_reveil","IN_delai_tel","IN_temps_semaine","IN_temps_weekend","IN_usage","IN_famille","RS_age","RS_utilise_whatsapp","RS_utilise_facebook","RS_utilise_instagram","RS_utilise_tiktok","RS_utilise_snapchat","RS_utilise_youtube","RS_utilise_x","RS_plus","RS_moins","RS_temps_jour","SMAS_01","SMAS_02","SMAS_03","SMAS_04","SMAS_05","SMAS_06","SMAS_07","SMAS_08","SMAS_09","SMAS_10","SMAS_11","SMAS_12","SMAS_13","SMAS_14","JV_essaye","JV_actuel","JV_age","JV_freq","JV_temps","JV_type_fiction","JV_type_strategie","JV_type_simulation","JV_type_action","JV_type_traditionnel","POGQ_01","POGQ_02","POGQ_03","POGQ_04","POGQ_05","POGQ_06","POGQ_07","POGQ_08","POGQ_09","POGQ_10","POGQ_11","POGQ_12","POGQ_13","POGQ_14","POGQ_15","POGQ_16","POGQ_17","POGQ_18","JA_joue","JA_age","JA_freq","JA_temps","JA_type","OGDQ_01","OGDQ_02","OGDQ_03","OGDQ_04","OGDQ_05","OGDQ_06","OGDQ_07","OGDQ_08","OGDQ_09","OGDQ_10","OGDQ_11","OGDQ_duree","PO_deja","PO_age_decouverte","PO_6mois","PO_evolution","PPCS_01","PPCS_02","PPCS_03","PPCS_04","PPCS_05","PPCS_06","PPCS_07","PPCS_08","PPCS_09","PPCS_10","PPCS_11","PPCS_12","PPCS_13","PPCS_14","PPCS_15","PPCS_16","PPCS_17","PPCS_18","PO_mois","PO_freq_mois","PO_7jours","CG_utilise","CG_heures","CG_freq","CG_plus","CGPT_01","CGPT_02","CGPT_03","CGPT_04","CGPT_05","CGPT_06","CGPT_07","CGPT_08","CGPT_09","CGPT_10","CGPT_11","AP_semaine_passee","AP_semaine_type","DEQ_01","DEQ_02","DEQ_03","DEQ_04","DEQ_05","ISI_01","ISI_02","ISI_03","ISI_04","ISI_05","ISI_06","ISI_07","PSS_01","PSS_02","PSS_03","PSS_04","PSS_05","PSS_06","PSS_07","PSS_08","PSS_09","PSS_10","PHQ_01","PHQ_02","PHQ_03","PHQ_04","PHQ_05","PHQ_06","PHQ_07","PHQ_08","PHQ_09","PHQ_difficulte","GAD_01","GAD_02","GAD_03","GAD_04","GAD_05","GAD_06","GAD_07","GAD_difficulte","MINI_01","MINI_02","MINI_03","MINI_04","MINI_05","MINI_06","MHC_01","MHC_02","MHC_03","MHC_04","MHC_05","MHC_06","MHC_07","MHC_08","MHC_09","MHC_10","MHC_11","MHC_12","MHC_13","MHC_14","SCORE_BFI_E","SCORE_BFI_A","SCORE_BFI_C","SCORE_BFI_N","SCORE_BFI_O","SOMME_BFI_E","SOMME_BFI_A","SOMME_BFI_C","SOMME_BFI_N","SOMME_BFI_O","SCORE_BFI_SOC","SCORE_BFI_ASS","SCORE_BFI_ENE","SCORE_BFI_COM","SCORE_BFI_RES","SCORE_BFI_CONF","SCORE_BFI_ORG","SCORE_BFI_PROD","SCORE_BFI_RESP","SCORE_BFI_ANX","SCORE_BFI_DEP","SCORE_BFI_VOL","SCORE_BFI_EST","SCORE_BFI_INT","SCORE_BFI_CRE","SCORE_BFI_MOYEN","NIVEAU_BFI_E","NIVEAU_BFI_A","NIVEAU_BFI_C","NIVEAU_BFI_N","NIVEAU_BFI_O","SCORE_MSPSS_TOTAL","SCORE_MSPSS_FAM","SCORE_MSPSS_AMIS","SCORE_MSPSS_SO","NIVEAU_MSPSS","SCORE_SMAS","NIVEAU_SMAS","SCORE_POGQ","NIVEAU_POGQ","SCORE_OGDQ","NIVEAU_OGDQ","SCORE_PPCS18","SCORE_PPCS_SAIL","SCORE_PPCS_HUM","SCORE_PPCS_CONF","SCORE_PPCS_TOL","SCORE_PPCS_RECH","SCORE_PPCS_SEVR","NIVEAU_PPCS18","SCORE_CGPT","NIVEAU_CGPT","SCORE_AP","NIVEAU_AP","SCORE_DEQ5","NIVEAU_DEQ5","SCORE_ISI","NIVEAU_ISI","SCORE_PSS","NIVEAU_PSS","SCORE_PHQ9","NIVEAU_PHQ9","SCORE_GAD7","NIVEAU_GAD7","NIVEAU_MINI","SCORE_MHC","SCORE_MHC_EMO","SCORE_MHC_SOC","SCORE_MHC_PSY","NIVEAU_MHC","duree_minutes","consentement"];
@@ -60,6 +61,29 @@ function feuillePrete_(classeur, nom, entetes) {
   return f;
 }
 
+/** E-mail « nouvelle participation » envoyé au propriétaire du classeur (aucune réponse du participant dans l'e-mail).
+    Un échec (quota Gmail : environ 100 e-mails par jour) n'empêche jamais l'enregistrement de la réponse. */
+function notifier_(total, valeurs) {
+  try {
+    var classeur = SpreadsheetApp.getActiveSpreadsheet();
+    MailApp.sendEmail({
+      to: Session.getEffectiveUser().getEmail(),
+      subject: '✅ SHIHTY+ : nouvelle participation (total : ' + total + ')',
+      body: 'Une nouvelle participation complète vient d\'être enregistrée.\n\n' +
+        'Nombre total de participations : ' + total + '\n' +
+        'Mode : ' + (valeurs.mode || '') + '\n' +
+        'Durée : ' + (valeurs.duree_minutes || '?') + ' minutes\n\n' +
+        'Voir les réponses : ' + classeur.getUrl() + '\n\n' +
+        '(Pour ne plus recevoir ces e-mails : mettre EMAIL_NOTIF = false dans le script, puis redéployer.)'
+    });
+  } catch (err) { /* quota atteint ou autorisation manquante : la réponse est quand même enregistrée */ }
+}
+
+/** À exécuter une fois depuis l'éditeur pour autoriser l'envoi d'e-mails (et recevoir un e-mail de test). */
+function testerEmail() {
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), '✅ SHIHTY+ : test des notifications', 'Les e-mails de notification fonctionnent. Tu recevras un e-mail à chaque nouvelle participation complète.');
+}
+
 /** Test rapide dans le navigateur : l'adresse /exec doit afficher {"ok":true,...}. */
 function doGet() {
   return json_({ ok: true, service: 'sihhaty-enquete', colonnes: COLONNES.length });
@@ -94,6 +118,7 @@ function doPost(e) {
       return libelle_(f.k, valeurs[f.k] === undefined ? '' : valeurs[f.k]);
     });
 
+    var total = 0;
     var verrou = LockService.getScriptLock();
     verrou.waitLock(30000);                       // envois simultanés : un à la fois
     try {
@@ -108,9 +133,11 @@ function doPost(e) {
       feuillePrete_(classeur, FEUILLE_FORMS, ENTETES_FORMS).appendRow(forms);
       feuille.appendRow(codes);
       feuillePrete_(classeur, FEUILLE_LIBELLES, COLONNES).appendRow(textes);
+      total = feuille.getLastRow() - 1;
     } finally {
       verrou.releaseLock();
     }
+    if (EMAIL_NOTIF) notifier_(total, valeurs);
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, erreur: String(err && err.message || err) });

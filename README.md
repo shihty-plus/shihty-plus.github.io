@@ -89,3 +89,5 @@ node --test tests/scoring.test.js
 - Pseudonyme imaginaire (`pagePrenom`, après le consentement, facultatif, jamais envoyé) : Mochi l'utilise dans ses phrases (`{prenom}` dans `textes.json`) et un petit mot l'affiche au début de chaque partie ; le texte des questions n'est pas modifié.
 
 - Envoi automatique : dès que la dernière page de questions est validée, les réponses partent seules vers Google Sheets (en arrière-plan, pendant que les derniers résultats s’affichent). Le bouton final « شوف(ي) جميع نتائجي » ne renvoie rien si c’est déjà fait ; si l’envoi automatique a échoué (réseau), il est retenté au bouton final.
+
+- Notification par e-mail : le script Google Sheets envoie un e-mail au propriétaire du classeur à chaque nouvelle participation complète (aucune réponse dans l’e-mail ; `EMAIL_NOTIF = false` pour arrêter). Après avoir collé le script, exécuter une fois `testerEmail` pour autoriser l’envoi.

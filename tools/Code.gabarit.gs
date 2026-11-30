@@ -16,6 +16,7 @@ var FEUILLE_DICTIONNAIRE = 'Dictionnaire';
 var FEUILLE_FORMS = 'Réponses (format Google Forms)';
 var TAILLE_MAX = 60000;       // taille maximale d'un envoi (caractères)
 var TEXTE_MAX = 200;          // longueur maximale d'une réponse en texte libre
+var EMAIL_NOTIF = true;       // e-mail au propriétaire du classeur à chaque nouvelle participation (mettre false pour arrêter)
 
 var COLONNES = /*__COLONNES__*/[];
 var NUMERIQUES = /*__NUMERIQUES__*/[];
@@ -60,6 +61,29 @@ function feuillePrete_(classeur, nom, entetes) {
   return f;
 }
 
+/** E-mail « nouvelle participation » envoyé au propriétaire du classeur (aucune réponse du participant dans l'e-mail).
+    Un échec (quota Gmail : environ 100 e-mails par jour) n'empêche jamais l'enregistrement de la réponse. */
+function notifier_(total, valeurs) {
+  try {
+    var classeur = SpreadsheetApp.getActiveSpreadsheet();
+    MailApp.sendEmail({
+      to: Session.getEffectiveUser().getEmail(),
+      subject: '✅ SHIHTY+ : nouvelle participation (total : ' + total + ')',
+      body: 'Une nouvelle participation complète vient d\'être enregistrée.\n\n' +
+        'Nombre total de participations : ' + total + '\n' +
+        'Mode : ' + (valeurs.mode || '') + '\n' +
+        'Durée : ' + (valeurs.duree_minutes || '?') + ' minutes\n\n' +
+        'Voir les réponses : ' + classeur.getUrl() + '\n\n' +
+        '(Pour ne plus recevoir ces e-mails : mettre EMAIL_NOTIF = false dans le script, puis redéployer.)'
+    });
+  } catch (err) { /* quota atteint ou autorisation manquante : la réponse est quand même enregistrée */ }
+}
+
+/** À exécuter une fois depuis l'éditeur pour autoriser l'envoi d'e-mails (et recevoir un e-mail de test). */
+function testerEmail() {
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), '✅ SHIHTY+ : test des notifications', 'Les e-mails de notification fonctionnent. Tu recevras un e-mail à chaque nouvelle participation complète.');
+}
+
 /** Test rapide dans le navigateur : l'adresse /exec doit afficher {"ok":true,...}. */
 function doGet() {
   return json_({ ok: true, service: 'sihhaty-enquete', colonnes: COLONNES.length });
@@ -94,6 +118,7 @@ function doPost(e) {
       return libelle_(f.k, valeurs[f.k] === undefined ? '' : valeurs[f.k]);
     });
 
+    var total = 0;
     var verrou = LockService.getScriptLock();
     verrou.waitLock(30000);                       // envois simultanés : un à la fois
     try {
@@ -108,9 +133,11 @@ function doPost(e) {
       feuillePrete_(classeur, FEUILLE_FORMS, ENTETES_FORMS).appendRow(forms);
       feuille.appendRow(codes);
       feuillePrete_(classeur, FEUILLE_LIBELLES, COLONNES).appendRow(textes);
+      total = feuille.getLastRow() - 1;
     } finally {
       verrou.releaseLock();
     }
+    if (EMAIL_NOTIF) notifier_(total, valeurs);
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, erreur: String(err && err.message || err) });
