@@ -193,6 +193,8 @@ test('filtres : une question non affichée reste vide, même si une ancienne ré
   // Parents : les questions sur la mère/le père sont masquées dès qu’un parent est décédé (SF_parents = 3)
   assert.equal(Schema.effectives(Q, { SF_parents: 3, SF_deces: 2, SF_mere_prof: 1 }).rep.SF_mere_prof, undefined);
   assert.equal(Schema.effectives(Q, { SF_parents: 3, SF_deces: 1, SF_mere_prof: 1 }).rep.SF_mere_prof, undefined); // un seul parent décédé → question du travail masquée aussi
+  assert.equal(Schema.effectives(Q, { SF_parents: 3, SF_deces: 1, SF_pere_educ: 2, SF_mere_educ: 2 }).rep.SF_pere_educ, undefined); // niveau scolaire masqué aussi
+  assert.equal(Schema.effectives(Q, { SF_parents: 1, SF_pere_educ: 2 }).rep.SF_pere_educ, 2);
   assert.equal(Schema.effectives(Q, { SF_parents: 1, SF_deces: 2, SF_mere_prof: 1 }).rep.SF_mere_prof, 1); // SF_deces masqué → ignoré
   // Retentissement PHQ : seulement si au moins un item ≥ 1 ; durée OGD-Q : au moins un item ≥ 3
   assert.equal(Schema.effectives(Q, Object.assign(remplir('PHQ', 9, 0), { PHQ_difficulte: 2 })).rep.PHQ_difficulte, undefined);

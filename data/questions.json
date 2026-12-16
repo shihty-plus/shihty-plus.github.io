@@ -916,6 +916,10 @@
               {
                 "type": "choix",
                 "var": "SF_pere_educ",
+                "si": {
+                  "var": "SF_parents",
+                  "ne": 3
+                },
                 "texte": "المستوى التعليمي للوالدين – الأب",
                 "options": "education",
                 "emoji": "👨‍🏫"
@@ -923,6 +927,10 @@
               {
                 "type": "choix",
                 "var": "SF_mere_educ",
+                "si": {
+                  "var": "SF_parents",
+                  "ne": 3
+                },
                 "texte": "المستوى التعليمي للوالدين – الأم",
                 "options": "education",
                 "emoji": "👩‍🏫"
