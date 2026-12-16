@@ -852,8 +852,8 @@
                 "var": "SF_mere_prof",
                 "texte": "الأم / زوجة الأب هي:",
                 "si": {
-                  "var": "SF_deces",
-                  "ne": 2
+                  "var": "SF_parents",
+                  "ne": 3
                 },
                 "options": [
                   {
@@ -884,8 +884,8 @@
                 "var": "SF_pere_prof",
                 "texte": "الأب / زوج الأم هو:",
                 "si": {
-                  "var": "SF_deces",
-                  "ne": 2
+                  "var": "SF_parents",
+                  "ne": 3
                 },
                 "options": [
                   {

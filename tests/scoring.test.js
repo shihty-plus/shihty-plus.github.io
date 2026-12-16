@@ -190,9 +190,9 @@ test('filtres : une question non affichée reste vide, même si une ancienne ré
   // Pornographie : « jamais vu » masque tout le reste en cascade
   const e2 = Schema.effectives(Q, Object.assign({ PO_deja: 0, PO_6mois: 1, PO_mois: 1, PO_7jours: 1 }, remplir('PPCS', 18, 7))).rep;
   assert.equal(e2.PO_6mois, undefined); assert.equal(e2.PPCS_01, undefined); assert.equal(e2.PO_7jours, undefined);
-  // Parents : les questions sur la mère/le père sont masquées seulement si les deux sont décédés
+  // Parents : les questions sur la mère/le père sont masquées dès qu’un parent est décédé (SF_parents = 3)
   assert.equal(Schema.effectives(Q, { SF_parents: 3, SF_deces: 2, SF_mere_prof: 1 }).rep.SF_mere_prof, undefined);
-  assert.equal(Schema.effectives(Q, { SF_parents: 3, SF_deces: 1, SF_mere_prof: 1 }).rep.SF_mere_prof, 1);
+  assert.equal(Schema.effectives(Q, { SF_parents: 3, SF_deces: 1, SF_mere_prof: 1 }).rep.SF_mere_prof, undefined); // un seul parent décédé → question du travail masquée aussi
   assert.equal(Schema.effectives(Q, { SF_parents: 1, SF_deces: 2, SF_mere_prof: 1 }).rep.SF_mere_prof, 1); // SF_deces masqué → ignoré
   // Retentissement PHQ : seulement si au moins un item ≥ 1 ; durée OGD-Q : au moins un item ≥ 3
   assert.equal(Schema.effectives(Q, Object.assign(remplir('PHQ', 9, 0), { PHQ_difficulte: 2 })).rep.PHQ_difficulte, undefined);
